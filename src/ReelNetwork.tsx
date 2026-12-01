@@ -4,6 +4,7 @@ import ReelPilotDesk from './ReelPilotDesk'
 import MikeyFlixPortal from './MikeyFlixPortal'
 import ReelArchiveGuide from './ReelArchiveGuide'
 import ReelCommunityDesk from './ReelCommunityDesk'
+import ReelFirstTransmission from './ReelFirstTransmission'
 import type { FormEvent } from 'react'
 import {
   createReelPitchPacket, reelPitchFilename, reelPitchJson,
@@ -110,6 +111,7 @@ export default function ReelNetwork() {
       <p>We are not affiliated with similarly named blockchain or Web3 projects. The existing Parallax Network and CineSwarm repositories retain their historical contracts. This surface is a real local planning tool, <b>not</b> proof that autonomous agents ran or that any program is publicly on air.</p>
     </div>
     <ReelArchiveGuide />
+    <ReelFirstTransmission />
     <ReelCommunityDesk />
     <MikeyFlixPortal />
     <div className="reel-net-stats" aria-label="REEL current network scope">
