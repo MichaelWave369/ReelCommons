@@ -1,0 +1,9 @@
+# First Transmission 01 — Cosmos candidate
+
+Publisher evidence inspected 2026-12-01: https://svs.gsfc.nasa.gov/5415/ lists phases_2025_fancy_360p30.mp4 (640×360, 24.2 MB as reported by publisher). Its separate music-bearing Phases_North_Up_2025.mp4 credits Universal Production Music; that version is excluded. Source credit: NASA's Scientific Visualization Studio. Policy: https://svs.gsfc.nasa.gov/help/ and https://www.nasa.gov/nasa-brand-center/images-and-media/. SVS describes its content as public domain unless otherwise noted; NASA conditions and third-party exceptions apply. This is an educational-programming candidate, not a completed legal review.
+
+The UI links directly to the official source page and exact listed file, on explicit user click only. The binary was not retrieved or inspected during this change; source reachability, file hash, actual duration, audio streams, source identity, decode quality, territory and reuse conditions are not established. No archive.org identity or approval is fabricated, and this NASA source is not inserted into the existing IA-specific registry.
+
+A user can download the actual candidate and select it locally. The inspection checks a basic MP4 ftyp signature, hashes the full file up to 64 MiB, and measures browser-reported duration and dimensions through a detached metadata-only video element. Abort and timeout release the object URL. A technical receipt is exportable via copy; it explicitly denies source, audio, playback and publication verification. Filename or dimensions alone cannot establish publisher origin. No remote fetch, play, scheduled slot, upload or release. Tests cover synthetic receipt rules and SSR only; actual file/browser inspection is outstanding.
+
+Next: independent retrieval/byte match and audio/rights inspection; extend the source-specific registry with a release-pinned NASA adapter; then deliberate browser playback and synchronized scheduling only after approval.
