@@ -16,3 +16,13 @@
 .reel-guide-grid button span{font-size:.85rem;color:#d5e5e2}
 .reel-guide-import p{flex-basis:100%;margin:0;font-size:.85rem}
 @media(max-width:520px){.reel-archive-guide{padding:10px}.reel-guide-screen{padding:12px}.reel-guide-controls label{flex-basis:100%}}
+
+/* Original station ID preview: one gentle entrance, optional static texture. */
+.reel-station-ident{position:relative;isolation:isolate;display:grid;justify-items:center;gap:5px;text-align:center;padding:clamp(14px,3vw,26px);border:1px solid var(--station-accent);border-radius:9px;background:#101d2b;color:var(--station-accent);overflow:hidden;animation:reel-ident-arrive .24s ease-out}
+.reel-station-ident .reel-ident-kicker{font-size:.68rem;letter-spacing:.12em;font-weight:800}
+.reel-station-ident .reel-ident-symbol{font-size:clamp(1.7rem,5vw,3rem);line-height:1.1}
+.reel-station-ident b{font-size:clamp(1.3rem,4vw,2.3rem);letter-spacing:.06em;overflow-wrap:anywhere}
+.reel-station-ident>span:last-child{font-size:.9rem;color:#e6efee}
+.reel-station-crt{background-image:repeating-linear-gradient(0deg,transparent 0 3px,#ffffff06 3px 4px)}
+@keyframes reel-ident-arrive{from{opacity:.7;transform:translateY(3px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.reel-station-ident{animation:none}}

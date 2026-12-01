@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { emptyGuideRows, guideRows, readGuideBundle, stepGuideChannel, GUIDE_MAX_BYTES } from './reelGuide'
 import type { GuideSession } from './reelGuide'
+import { stationIdentity } from './reelStationIdentity'
+import type { CSSProperties } from 'react'
 import './reel-archive-guide.css'
 
 const label = { empty: 'Not programmed', blocked: 'Review blocked', planned: 'Local plan only',
@@ -13,6 +15,7 @@ export default function ReelArchiveGuide() {
   const [filter, setFilter] = useState('all')
   const [notice, setNotice] = useState('')
   const [loading, setLoading] = useState(false)
+  const [crt, setCrt] = useState(false)
   const generation = useRef(0)
   useEffect(() => {
     if (!session) return
@@ -36,6 +39,7 @@ export default function ReelArchiveGuide() {
   const visible = rows.filter(r => filter === 'all' || r.category === filter)
   const current = visible.find(r => r.channel === selected) ?? visible[0]
   const channels = visible.map(r => r.channel)
+  const identity = stationIdentity(current?.channel)
   function step(direction: -1 | 1) {
     const next = stepGuideChannel(channels, current?.channel ?? selected, direction)
     if (next !== null) setSelected(next)
@@ -64,6 +68,11 @@ export default function ReelArchiveGuide() {
     <header><span>REEL REWIND / BROADCAST369</span><h3 id="reel-archive-title">Archive television guide</h3>
       <p>12 reserved stations · NOT ON AIR · separate from RCTV CH 001–050.</p></header>
     <div className="reel-guide-screen">
+      {identity && <div key={identity.channel} className={`reel-station-ident${crt ? ' reel-station-crt' : ''}`} style={{'--station-accent':identity.accent} as CSSProperties}>
+        <span className="reel-ident-kicker">REEL / STATION ID PREVIEW</span>
+        <span className="reel-ident-symbol" aria-hidden="true">{identity.symbol}</span>
+        <b>{identity.wordmark}</b><span>{identity.tagline}</span>
+      </div>}
       <span>CH {String(current?.channel ?? 51).padStart(3, '0')} / {current?.name}</span>
       <strong>{current?.current ?? (current ? label[current.status] : 'No station')}</strong>
       <p>{current?.description}</p>
@@ -78,6 +87,7 @@ export default function ReelArchiveGuide() {
         const other = channels.filter(c => c !== current?.channel)
         if (other.length) setSelected(other[Math.floor(Math.random()*other.length)])
       }}>Surprise me</button>
+      <button type="button" aria-pressed={crt} onClick={()=>setCrt(v=>!v)}>CRT texture: {crt ? 'On' : 'Off'}</button>
       <label>Category <select value={filter} onChange={e=>setFilter(e.target.value)}>
         <option value="all">All stations</option>
         {rows.map(r=><option key={r.channel} value={r.category}>{r.category}</option>)}
