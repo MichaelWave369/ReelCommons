@@ -1,0 +1,7 @@
+# REEL Rewind 05: Archive television guide
+
+REEL Network now has an integrated archive guide for CH 051–062, with station cards, selected-channel display, previous/next channel controls, random selection excluding the current channel, category filter, and an optional explicit local JSON import. It starts with all stations not programmed; no media element, fetch, autoplay, external route, storage or rights grant is introduced.
+
+The local REEL_ARCHIVE_GUIDE_V1 bundle is an exact-key JSON object containing schema, registry (REEL_ARCHIVE_REGISTRY_V1), catalog (REEL_STATION_CATALOG_V1), country, epochMs and endsAtMs. The phase 02–04 validators compile the local lineup, and the guide re-evaluates it from the device clock once per second while mounted. It displays program titles, next program, UTC slot times and elapsed seconds only from the compiled local plan. Empty, blocked, and outside-window states remain distinct. File size is capped at 1 MiB; invalid imports clear the prior plan; clear/unmount prevents stale asynchronous updates. No account or synchronization service.
+
+This is a planning interface, not an electronic program guide for actual live streams. Local files can contain fabricated rights claims and country; neither content nor territory is authenticated. Actual media intake, verified release and playback remain blocked. Existing RCTV and private MikeyFlix are unchanged. Tests exercise model boundaries and server rendering; actual mobile/desktop interaction and appearance need field checks. Phase 06 will port the guide consumer to ReelTheater.
